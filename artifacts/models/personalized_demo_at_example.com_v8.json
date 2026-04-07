@@ -1,0 +1,147 @@
+{
+  "model_name": "personalized_score_model",
+  "model_version": 8,
+  "trained_at": "2026-04-03 12:39:38",
+  "target_name": "score_delta",
+  "user_email": "demo@example.com",
+  "sample_count": 8,
+  "feature_names": [
+    "rule_score",
+    "temperature",
+    "humidity",
+    "wind_scale",
+    "precipitation_prob",
+    "aqi",
+    "temp_gap_to_comfort",
+    "is_rain",
+    "is_snow",
+    "is_sunny",
+    "scene_sport",
+    "scene_carWash",
+    "scene_dressing",
+    "scene_fishing",
+    "scene_commute",
+    "scene_drying"
+  ],
+  "scene_bias": {
+    "sport": -3.0,
+    "commute": 0.0,
+    "dressing": -9.0
+  },
+  "scene_support": {
+    "sport": 2,
+    "commute": 1,
+    "dressing": 2
+  },
+  "overall_delta": -4.8,
+  "split": {
+    "train": {
+      "count": 5,
+      "start": "2026-03-26 11:35:47",
+      "end": "2026-03-30 11:35:47"
+    },
+    "valid": {
+      "count": 1,
+      "start": "2026-03-30 12:11:28",
+      "end": "2026-03-30 12:11:28"
+    },
+    "test": {
+      "count": 2,
+      "start": "2026-03-30 14:05:21",
+      "end": "2026-03-30 14:22:11"
+    }
+  },
+  "evaluation_mode": "time_train_valid_test",
+  "mode": "scene_delta",
+  "metrics": {
+    "mode": "scene_delta",
+    "selected_strategy": "scene_delta",
+    "enabled": true,
+    "sample_count": 8,
+    "evaluation_mode": "time_train_valid_test",
+    "split": {
+      "train": {
+        "count": 5,
+        "start": "2026-03-26 11:35:47",
+        "end": "2026-03-30 11:35:47"
+      },
+      "valid": {
+        "count": 1,
+        "start": "2026-03-30 12:11:28",
+        "end": "2026-03-30 12:11:28"
+      },
+      "test": {
+        "count": 2,
+        "start": "2026-03-30 14:05:21",
+        "end": "2026-03-30 14:22:11"
+      }
+    },
+    "train_metrics": {
+      "raw": {
+        "mae": 4.8,
+        "rmse": 6.325
+      },
+      "overall_delta": {
+        "mae": 3.84,
+        "rmse": 4.118
+      },
+      "scene_delta": {
+        "mae": 1.6,
+        "rmse": 2.0
+      }
+    },
+    "validation_metrics": {
+      "raw": {
+        "mae": 8.0,
+        "rmse": 8.0
+      },
+      "overall_delta": {
+        "mae": 3.2,
+        "rmse": 3.2
+      },
+      "scene_delta": {
+        "mae": 1.0,
+        "rmse": 1.0
+      }
+    },
+    "test_metrics": {
+      "raw": {
+        "mae": 7.5,
+        "rmse": 10.607
+      },
+      "overall_delta": {
+        "mae": 7.5,
+        "rmse": 7.971
+      },
+      "scene_delta": {
+        "mae": 6.6,
+        "rmse": 7.518
+      }
+    },
+    "avg_rule_score": 79.62,
+    "avg_target_score": 73.75,
+    "mae_before": 7.5,
+    "mae_after": 6.6,
+    "rmse_before": 10.607,
+    "rmse_after": 7.518,
+    "mae_improvement": 0.9,
+    "improvement_rate": 12.0,
+    "strategyRanking": [
+      {
+        "mode": "scene_delta",
+        "mae": 1.0,
+        "rmse": 1.0
+      },
+      {
+        "mode": "overall_delta",
+        "mae": 3.2,
+        "rmse": 3.2
+      },
+      {
+        "mode": "raw",
+        "mae": 8.0,
+        "rmse": 8.0
+      }
+    ]
+  }
+}

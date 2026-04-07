@@ -1,0 +1,219 @@
+{
+  "model_name": "forecast_bias_correction",
+  "model_version": 4,
+  "trained_at": "2026-04-03 12:39:04",
+  "target_name": "temperature",
+  "sample_count": 958,
+  "bias_maps": {
+    "overall_bias": -0.0104,
+    "city_bias": {
+      "上海": 0.017,
+      "北京": 0.0304,
+      "广州": -0.0571,
+      "成都": 0.017,
+      "杭州": -0.0721,
+      "西安": 0.0018
+    },
+    "horizon_bias": {
+      "1": -0.0067,
+      "3": 0.0044,
+      "7": -0.0317
+    },
+    "city_horizon_bias": {
+      "上海|1": -0.05,
+      "北京|1": 0.0175,
+      "广州|1": 0.0425,
+      "成都|1": -0.05,
+      "杭州|1": 0.0425,
+      "西安|1": -0.0425,
+      "上海|3": 0.0395,
+      "北京|3": 0.0921,
+      "广州|3": -0.0658,
+      "成都|3": 0.0395,
+      "杭州|3": -0.0658,
+      "西安|3": -0.0132,
+      "上海|7": 0.0706,
+      "北京|7": -0.0235,
+      "广州|7": -0.1647,
+      "成都|7": 0.0706,
+      "杭州|7": -0.2182,
+      "西安|7": 0.0727
+    },
+    "support": {
+      "city": {
+        "上海": 112,
+        "北京": 112,
+        "广州": 112,
+        "成都": 112,
+        "杭州": 111,
+        "西安": 111
+      },
+      "horizon": {
+        "1": 240,
+        "3": 228,
+        "7": 202
+      },
+      "city_horizon": {
+        "上海|1": 40,
+        "北京|1": 40,
+        "广州|1": 40,
+        "成都|1": 40,
+        "杭州|1": 40,
+        "西安|1": 40,
+        "上海|3": 38,
+        "北京|3": 38,
+        "广州|3": 38,
+        "成都|3": 38,
+        "杭州|3": 38,
+        "西安|3": 38,
+        "上海|7": 34,
+        "北京|7": 34,
+        "广州|7": 34,
+        "成都|7": 34,
+        "杭州|7": 33,
+        "西安|7": 33
+      }
+    }
+  },
+  "feature_names": [
+    "predicted_temp",
+    "horizon_days",
+    "precipitation_prob",
+    "humidity",
+    "wind_scale",
+    "month_sin",
+    "month_cos",
+    "is_rain",
+    "is_snow",
+    "is_sunny",
+    "is_cloudy",
+    "city_avg_bias",
+    "horizon_avg_bias",
+    "city_horizon_avg_bias"
+  ],
+  "split": {
+    "train": {
+      "count": 670,
+      "start": "2026-01-31",
+      "end": "2026-03-11"
+    },
+    "valid": {
+      "count": 144,
+      "start": "2026-03-11",
+      "end": "2026-03-19"
+    },
+    "test": {
+      "count": 144,
+      "start": "2026-03-19",
+      "end": "2026-04-03"
+    }
+  },
+  "evaluation_mode": "time_train_valid_test",
+  "metrics": {
+    "mode": "overall_bias",
+    "selected_strategy": "overall_bias",
+    "enabled": true,
+    "sample_count": 958,
+    "evaluation_mode": "time_train_valid_test",
+    "split": {
+      "train": {
+        "count": 670,
+        "start": "2026-01-31",
+        "end": "2026-03-11"
+      },
+      "valid": {
+        "count": 144,
+        "start": "2026-03-11",
+        "end": "2026-03-19"
+      },
+      "test": {
+        "count": 144,
+        "start": "2026-03-19",
+        "end": "2026-04-03"
+      }
+    },
+    "train_metrics": {
+      "raw": {
+        "mae": 1.172,
+        "rmse": 1.448
+      },
+      "overall_bias": {
+        "mae": 1.172,
+        "rmse": 1.448
+      },
+      "city_bias": {
+        "mae": 1.175,
+        "rmse": 1.448
+      },
+      "city_horizon_bias": {
+        "mae": 1.176,
+        "rmse": 1.447
+      }
+    },
+    "validation_metrics": {
+      "raw": {
+        "mae": 1.217,
+        "rmse": 1.505
+      },
+      "overall_bias": {
+        "mae": 1.217,
+        "rmse": 1.505
+      },
+      "city_bias": {
+        "mae": 1.222,
+        "rmse": 1.507
+      },
+      "city_horizon_bias": {
+        "mae": 1.223,
+        "rmse": 1.507
+      }
+    },
+    "test_metrics": {
+      "raw": {
+        "mae": 1.68,
+        "rmse": 2.133
+      },
+      "overall_bias": {
+        "mae": 1.68,
+        "rmse": 2.133
+      },
+      "city_bias": {
+        "mae": 1.682,
+        "rmse": 2.136
+      },
+      "city_horizon_bias": {
+        "mae": 1.7,
+        "rmse": 2.141
+      }
+    },
+    "mae_before": 1.68,
+    "mae_after": 1.68,
+    "rmse_before": 2.133,
+    "rmse_after": 2.133,
+    "mae_improvement": 0.0,
+    "improvement_rate": 0.0,
+    "strategyRanking": [
+      {
+        "mode": "raw",
+        "mae": 1.217,
+        "rmse": 1.505
+      },
+      {
+        "mode": "overall_bias",
+        "mae": 1.217,
+        "rmse": 1.505
+      },
+      {
+        "mode": "city_bias",
+        "mae": 1.222,
+        "rmse": 1.507
+      },
+      {
+        "mode": "city_horizon_bias",
+        "mae": 1.223,
+        "rmse": 1.507
+      }
+    ]
+  },
+  "mode": "overall_bias"
+}

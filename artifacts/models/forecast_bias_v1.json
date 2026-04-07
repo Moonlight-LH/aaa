@@ -1,0 +1,66 @@
+{
+  "model_name": "forecast_bias_correction",
+  "model_version": 1,
+  "trained_at": "2026-03-30 15:51:57",
+  "target_name": "temperature",
+  "sample_count": 938,
+  "bias_maps": {
+    "overall_bias": 0.0072,
+    "city_bias": {
+      "上海": 0.0186,
+      "北京": 0.0248,
+      "广州": -0.0378,
+      "成都": 0.0186,
+      "杭州": -0.0378,
+      "西安": 0.041,
+      "济南": 2.5
+    },
+    "horizon_bias": {
+      "1": 0.0204,
+      "3": 0.0064,
+      "7": -0.0051
+    },
+    "city_horizon_bias": {
+      "上海|1": 0.0,
+      "北京|1": 0.117,
+      "广州|1": -0.0058,
+      "成都|1": 0.0,
+      "杭州|1": -0.0058,
+      "西安|1": -0.0327,
+      "上海|3": 0.0096,
+      "北京|3": -0.0288,
+      "广州|3": 0.0,
+      "成都|3": 0.0096,
+      "杭州|3": 0.0,
+      "西安|3": 0.0481,
+      "上海|7": 0.0462,
+      "北京|7": -0.0154,
+      "广州|7": -0.1077,
+      "成都|7": 0.0462,
+      "杭州|7": -0.1077,
+      "西安|7": 0.1077,
+      "济南|1": 2.5
+    }
+  },
+  "feature_names": [
+    "predicted_temp",
+    "horizon_days",
+    "precipitation_prob",
+    "month",
+    "city_avg_bias",
+    "horizon_avg_bias",
+    "city_horizon_avg_bias"
+  ],
+  "mode": "avg_bias",
+  "metrics": {
+    "mode": "avg_bias",
+    "enabled": true,
+    "sample_count": 938,
+    "mae_before": 1.211,
+    "mae_after": 1.21,
+    "rmse_before": 1.496,
+    "rmse_after": 1.493,
+    "mae_improvement": 0.001,
+    "improvement_rate": 0.08
+  }
+}

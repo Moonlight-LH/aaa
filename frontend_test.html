@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <title>天气系统前端测试</title>
+</head>
+<body>
+    <h2>我的毕业设计 - 天气控制台</h2>
+
+    <button onclick="getWeatherData()">获取上海天气</button>
+
+    <div id="result" style="margin-top: 20px; padding: 15px; background: #333; color: #0f0; font-family: monospace;">
+        等待获取数据...
+    </div>
+
+    <script>
+        // 这是一段前端 JavaScript 代码，逻辑和咱们第一天写的 Python 请求几乎一样
+        function getWeatherData() {
+            const resultDiv = document.getElementById("result");
+            resultDiv.innerText = "正在向 Flask 后端发送请求...";
+
+            // 前端向我们刚刚写好的 Flask 接口发起请求，带上上海的城市代码
+            fetch("http://127.0.0.1:5000/api/weather?location=101020100")
+                .then(response => response.json()) // 把后端返回的内容当做 JSON 解析
+                .then(data => {
+                    // 解析成功！把数据打印到黑框框里
+                    resultDiv.innerText = "请求成功！后端返回的数据：\n" + JSON.stringify(data, null, 2);
+                })
+                .catch(error => {
+                    // 如果刚才没配置 CORS，这里就会直接报错拦截
+                    resultDiv.innerText = "请求失败，可能是跨域被拦截，或者后端没开！\n错误信息: " + error;
+                });
+        }
+    </script>
+</body>
+</html>

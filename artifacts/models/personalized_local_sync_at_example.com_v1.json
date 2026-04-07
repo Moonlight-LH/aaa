@@ -1,0 +1,117 @@
+{
+  "model_name": "personalized_score_model",
+  "model_version": 1,
+  "trained_at": "2026-04-07 08:49:23",
+  "target_name": "score_delta",
+  "user_email": "local_sync@example.com",
+  "sample_count": 1,
+  "feature_names": [
+    "rule_score",
+    "temperature",
+    "humidity",
+    "wind_scale",
+    "precipitation_prob",
+    "aqi",
+    "temp_gap_to_comfort",
+    "is_rain",
+    "is_snow",
+    "is_sunny",
+    "scene_sport",
+    "scene_carWash",
+    "scene_dressing",
+    "scene_fishing",
+    "scene_commute",
+    "scene_drying"
+  ],
+  "scene_bias": {
+    "sport": -5.0
+  },
+  "scene_support": {
+    "sport": 1
+  },
+  "overall_delta": -5.0,
+  "split": {
+    "train": {
+      "count": 1,
+      "start": "2026-04-07 09:00:00",
+      "end": "2026-04-07 09:00:00"
+    },
+    "valid": {
+      "count": 0,
+      "start": "",
+      "end": ""
+    },
+    "test": {
+      "count": 0,
+      "start": "",
+      "end": ""
+    }
+  },
+  "evaluation_mode": "in_sample_only",
+  "mode": "overall_delta",
+  "metrics": {
+    "mode": "overall_delta",
+    "selected_strategy": "overall_delta",
+    "enabled": false,
+    "sample_count": 1,
+    "evaluation_mode": "in_sample_only",
+    "split": {
+      "train": {
+        "count": 1,
+        "start": "2026-04-07 09:00:00",
+        "end": "2026-04-07 09:00:00"
+      },
+      "valid": {
+        "count": 0,
+        "start": "",
+        "end": ""
+      },
+      "test": {
+        "count": 0,
+        "start": "",
+        "end": ""
+      }
+    },
+    "train_metrics": {
+      "raw": {
+        "mae": 5.0,
+        "rmse": 5.0
+      },
+      "overall_delta": {
+        "mae": 0.0,
+        "rmse": 0.0
+      },
+      "scene_delta": {
+        "mae": 0.0,
+        "rmse": 0.0
+      }
+    },
+    "validation_metrics": {},
+    "test_metrics": {},
+    "avg_rule_score": 80.0,
+    "avg_target_score": 75.0,
+    "mae_before": 5.0,
+    "mae_after": 0.0,
+    "rmse_before": 5.0,
+    "rmse_after": 0.0,
+    "mae_improvement": 5.0,
+    "improvement_rate": 100.0,
+    "strategyRanking": [
+      {
+        "mode": "overall_delta",
+        "mae": 0.0,
+        "rmse": 0.0
+      },
+      {
+        "mode": "scene_delta",
+        "mae": 0.0,
+        "rmse": 0.0
+      },
+      {
+        "mode": "raw",
+        "mae": 5.0,
+        "rmse": 5.0
+      }
+    ]
+  }
+}

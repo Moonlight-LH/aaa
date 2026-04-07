@@ -1,0 +1,7 @@
+python311.zip
+.
+
+# Uncomment to run site.main() automatically
+Lib
+Lib\site-packages
+import site

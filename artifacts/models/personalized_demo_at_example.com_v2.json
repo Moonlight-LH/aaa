@@ -1,0 +1,38 @@
+{
+  "model_name": "personalized_score_model",
+  "model_version": 2,
+  "trained_at": "2026-03-30 16:23:16",
+  "target_name": "score_delta",
+  "user_email": "demo@example.com",
+  "sample_count": 8,
+  "feature_names": [
+    "rule_score",
+    "temperature",
+    "humidity",
+    "wind_scale",
+    "temp_gap_to_comfort",
+    "is_rain",
+    "is_snow",
+    "is_sunny",
+    "scene_index"
+  ],
+  "scene_bias": {
+    "dressing": -8.667,
+    "sport": -2.0,
+    "fishing": -15.0,
+    "commute": 0.0
+  },
+  "overall_delta": -5.875,
+  "mode": "avg_delta",
+  "metrics": {
+    "mode": "avg_delta",
+    "enabled": true,
+    "sample_count": 8,
+    "mae_before": 5.875,
+    "mae_after": 1.334,
+    "rmse_before": 7.818,
+    "rmse_after": 1.826,
+    "avg_rule_score": 79.62,
+    "avg_target_score": 73.75
+  }
+}
